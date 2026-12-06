@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><title>Books</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body><header><h1>Online Bookstore</h1><nav><a href="/">Home</a><a href="/books">Browse books</a></nav></header>
+<main><h2>Book catalogue</h2>
+<form method="get" action="/books" class="filters">
+<label>Search <input name="q" th:value="${q}" placeholder="Title or author"></label>
+<label>Category <select name="category"><option value="">All categories</option><option value="FICTION" th:selected="${category?.name() == 'FICTION'}">Fiction</option><option value="NON_FICTION" th:selected="${category?.name() == 'NON_FICTION'}">Non-Fiction</option></select></label>
+<div th:if="${category == null or category.name() == 'FICTION'}" class="fiction-filters">
+<strong>Fiction filters</strong>
+<label>Format <select name="format"><option value="">Any format</option><option th:each="f : ${formats}" th:value="${f}" th:text="${f}" th:selected="${format == f}"></option></select></label>
+<label>Language <select name="language"><option value="">Any language</option><option th:each="l : ${languages}" th:value="${l}" th:text="${l}" th:selected="${language == l}"></option></select></label>
+<label>Publication date <select name="published"><option value="">Any date</option><option value="LAST_30_DAYS" th:selected="${published == 'LAST_30_DAYS'}">Last 30 days</option><option value="LAST_6_MONTHS" th:selected="${published == 'LAST_6_MONTHS'}">Last 6 months</option><option value="LAST_YEAR" th:selected="${published == 'LAST_YEAR'}">Last year</option></select></label>
+<label>Customer rating <select name="rating"><option value="">Any rating</option><option value="4" th:selected="${rating == 4}">4 stars and above</option><option value="3" th:selected="${rating == 3}">3 stars and above</option></select></label>
+</div><button type="submit">Apply filters</button><a href="/books">Clear</a></form>
+<p th:text="${#lists.size(books)} + ' book(s) found'"></p>
+<section class="grid"><article class="book" th:each="book : ${books}"><h3 th:text="${book.title}"></h3><p th:text="${'By ' + book.author}"></p><p th:text="${book.category}"></p><p th:text="${'Rating: ' + book.averageRating}"></p><a th:href="@{/books/{id}(id=${book.id})}">View details</a></article></section>
+<p th:if="${#lists.isEmpty(books)}">No books found. Try different search criteria.</p></main></body></html>

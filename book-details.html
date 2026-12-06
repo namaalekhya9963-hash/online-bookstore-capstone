@@ -1,0 +1,4 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8"><title>Book details</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body><header><h1>Online Bookstore</h1><nav><a href="/">Home</a><a href="/books">Browse books</a></nav></header>
+<main><article class="book"><h2 th:text="${book.title}"></h2><p th:text="${'Author: ' + book.author}"></p><p th:text="${'Category: ' + book.category}"></p><p th:text="${'Format: ' + book.format}"></p><p th:text="${'Language: ' + book.language}"></p><p th:text="${'Published: ' + book.publicationDate}"></p><p th:text="${'Rating: ' + book.averageRating}"></p><p th:text="${book.description}"></p><p th:text="${'Price: $' + book.price}"></p><a href="/books">Back to books</a></article></main></body></html>
